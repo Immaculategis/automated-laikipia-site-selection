@@ -16,8 +16,8 @@ Only trunk roads were treated as main highways. Sites are not field-verified.
 Code adapted from qgis-ai-site-selection by SALTCO Training (saltco.org), MIT License.
 
 ## Data sources
-- Buildings: ADD SOURCE
-- Roads: ADD SOURCE
-- Rivers: ADD SOURCE
-- Schools: ADD SOURCE
-- Urban areas: ADD SOURCE
+- Buildings: OSM
+- Roads: OSM
+- Rivers: OSM
+- Schools: OSM
+- Urban areas: OSM
