@@ -1,0 +1,193 @@
+{
+  "generated_utc": "2026-12-17T13:13:12+00:00",
+  "method": "Multi-criteria evaluation, weighted linear combination (phase2b_mce.py)",
+  "qgis_version": "3.38.2-Grenoble",
+  "config_file": "E:\\2027_GIS_Automation_Projects\\config.json",
+  "analysis_crs": "EPSG:32637",
+  "analysis_crs_note": "EPSG:32637 (from config)",
+  "study_area_center": {
+    "longitude": 36.776160908857214,
+    "latitude": 0.2822342447278567
+  },
+  "counts": {
+    "total_buildings": 71513,
+    "c1_area": 124,
+    "c2_urban": 22,
+    "c3_river": 20,
+    "c4_highway": 20,
+    "scored": 20,
+    "selected": 12
+  },
+  "constraints": {
+    "area": {
+      "enabled": true,
+      "min_sqm": 800,
+      "max_sqm": 1200
+    },
+    "urban": {
+      "enabled": true,
+      "relation": "intersects"
+    },
+    "river_setback": {
+      "enabled": true,
+      "distance_m": 100
+    },
+    "highway_setback": {
+      "enabled": true,
+      "distance_m": 25
+    },
+    "water_setback": {
+      "enabled": false,
+      "distance_m": 50
+    }
+  },
+  "factors": {
+    "school": {
+      "zero_at_m": 1500,
+      "one_at_m": 0
+    },
+    "highway": {
+      "zero_at_m": 25,
+      "one_at_m": 500
+    },
+    "river": {
+      "zero_at_m": 100,
+      "one_at_m": 1000
+    },
+    "restaurant": {
+      "enabled": false,
+      "zero_at_m": 1500,
+      "one_at_m": 0
+    }
+  },
+  "weights": {
+    "school": 0.6,
+    "highway": 0.19999999999999998,
+    "river": 0.19999999999999998
+  },
+  "weights_info": {
+    "method": "ahp",
+    "lambda_max": 3.0,
+    "ci": 0.0,
+    "ri": 0.58,
+    "cr": 0.0,
+    "warnings": [],
+    "matrix": [
+      [
+        1.0,
+        3.0,
+        3.0
+      ],
+      [
+        0.3333333333333333,
+        1.0,
+        1.0
+      ],
+      [
+        0.3333333333333333,
+        1.0,
+        1.0
+      ]
+    ],
+    "factors": [
+      "school",
+      "highway",
+      "river"
+    ],
+    "pairwise": {
+      "school/highway": 3,
+      "school/river": 3,
+      "highway/river": 1
+    }
+  },
+  "selection": {
+    "method": "match_boolean",
+    "n_select": 12,
+    "expression": "\"mce_rank\" <= 12",
+    "note": "top 12 (same number as the Boolean result)"
+  },
+  "sensitivity": {
+    "weight_change": 0.2,
+    "scenarios": [
+      {
+        "scenario": "school +20%",
+        "weights": {
+          "school": 0.643,
+          "highway": 0.179,
+          "river": 0.179
+        },
+        "kept_of_base": 12,
+        "new_sites": 0
+      },
+      {
+        "scenario": "school -20%",
+        "weights": {
+          "school": 0.545,
+          "highway": 0.227,
+          "river": 0.227
+        },
+        "kept_of_base": 11,
+        "new_sites": 1
+      },
+      {
+        "scenario": "highway +20%",
+        "weights": {
+          "school": 0.577,
+          "highway": 0.231,
+          "river": 0.192
+        },
+        "kept_of_base": 11,
+        "new_sites": 1
+      },
+      {
+        "scenario": "highway -20%",
+        "weights": {
+          "school": 0.625,
+          "highway": 0.167,
+          "river": 0.208
+        },
+        "kept_of_base": 12,
+        "new_sites": 0
+      },
+      {
+        "scenario": "river +20%",
+        "weights": {
+          "school": 0.577,
+          "highway": 0.192,
+          "river": 0.231
+        },
+        "kept_of_base": 11,
+        "new_sites": 1
+      },
+      {
+        "scenario": "river -20%",
+        "weights": {
+          "school": 0.625,
+          "highway": 0.208,
+          "river": 0.167
+        },
+        "kept_of_base": 12,
+        "new_sites": 0
+      }
+    ],
+    "mean_stability": 0.958,
+    "fully_stable_sites": 11
+  },
+  "comparison": {
+    "both": 11,
+    "mce_only": 1,
+    "boolean_only": 1,
+    "jaccard": 0.846,
+    "boolean_count": 12,
+    "file": "mce_vs_boolean.geojson"
+  },
+  "population_proxy_total": 379.5,
+  "interpretation_notes": [
+    "Constraints are pass/fail; factors are scored 0-1 and combined with weights, so a strong factor can compensate a weak one.",
+    "Factor ranges and weights are teaching defaults (config.json > mce): agree on them with stakeholders.",
+    "A low consistency ratio (CR ≤ 0.10) means the AHP judgements are coherent; it does not mean they are right.",
+    "stability = share of weight-change scenarios in which the site stays selected (1.0 = robust).",
+    "agreement 'both' = selected by Boolean screening AND MCE - the strongest candidates.",
+    "Same caveats as Phase 2: footprints are not parcels, urban polygons are not zoning, population is a proxy."
+  ]
+}

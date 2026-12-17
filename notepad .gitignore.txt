@@ -1,0 +1,7 @@
+AI_Site_Selection/
+backup/
+dataset_original/
+__pycache__/
+*.gpkg-wal
+*.gpkg-shm
+*-journal

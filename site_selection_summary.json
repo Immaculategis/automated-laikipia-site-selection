@@ -1,0 +1,147 @@
+{
+  "generated_utc": "2026-12-16T11:56:24+00:00",
+  "method": "PyQGIS script (phase2_site_selection.py)",
+  "qgis_version": "3.38.2-Grenoble",
+  "config_file": "E:\\2027_GIS_Automation_Projects\\config.json",
+  "analysis_crs": "EPSG:32637",
+  "analysis_crs_note": "EPSG:32637 (from config)",
+  "study_area_center": {
+    "longitude": 36.776160908857214,
+    "latitude": 0.2822342447278567
+  },
+  "inputs": {
+    "buildings": "E:/2027_GIS_Automation_Projects/prepared/buildings.gpkg|layername=buildings",
+    "schools": "E:/2027_GIS_Automation_Projects/prepared/schools.gpkg|layername=schools",
+    "roads": "E:/2027_GIS_Automation_Projects/prepared/roads.gpkg|layername=roads",
+    "rivers": "E:/2027_GIS_Automation_Projects/prepared/rivers.gpkg|layername=rivers",
+    "urban": "E:/2027_GIS_Automation_Projects/prepared/urban.gpkg|layername=urban"
+  },
+  "counts": {
+    "total_buildings": 71513,
+    "step_a_area": 124,
+    "step_b_school": 35,
+    "step_c_highway": 30,
+    "step_d_river": 29,
+    "step_e_urban_intersects": 12,
+    "step_e_urban_within": 12,
+    "final": 12
+  },
+  "population_proxy_total": 382.09,
+  "population_proxy_levels_total": 382.09,
+  "criteria": {
+    "min_area_sqm": 800,
+    "max_area_sqm": 1200,
+    "school_distance_m": 1000,
+    "highway_exclusion_m": 100,
+    "main_highway_classes": [
+      "motorway",
+      "motorway_link",
+      "trunk",
+      "trunk_link",
+      "primary",
+      "primary_link"
+    ],
+    "river_exclusion_m": 300,
+    "river_classes": [],
+    "urban_relation": "intersects"
+  },
+  "population": {
+    "sqm_per_person": 30,
+    "default_levels": 1
+  },
+  "scoring": {
+    "school": {
+      "weight": 0.5,
+      "zero_at_m": 1000,
+      "one_at_m": 0
+    },
+    "highway": {
+      "weight": 0.25,
+      "zero_at_m": 100,
+      "one_at_m": 500
+    },
+    "river": {
+      "weight": 0.25,
+      "zero_at_m": 300,
+      "one_at_m": 1000
+    }
+  },
+  "outputs": {
+    "final": "suitable_sites.geojson",
+    "alternative": "suitable_sites_within.geojson",
+    "criteria_matrix": "criteria_matrix.csv",
+    "all_buildings": "all_buildings_evaluated.geojson"
+  },
+  "criteria_matrix_check": {
+    "matrix_pass_all": 12,
+    "boolean_final": 12,
+    "only_in_matrix": [],
+    "only_in_boolean": []
+  },
+  "performance": {
+    "simplify_analysis": {
+      "enabled": true,
+      "tolerance_m": 1.0,
+      "layers": [
+        "roads",
+        "rivers",
+        "urban"
+      ]
+    },
+    "simplify_web": {
+      "enabled": true,
+      "tolerance_m": 2.0,
+      "exclude": [
+        "buildings"
+      ]
+    },
+    "geojson_precision": 6,
+    "simplified": {
+      "roads_utm": {
+        "tolerance_m": 1.0,
+        "vertices_before": 245327,
+        "vertices_after": 158519
+      },
+      "rivers_utm": {
+        "tolerance_m": 1.0,
+        "vertices_before": 69037,
+        "vertices_after": 64849
+      },
+      "urban_utm": {
+        "tolerance_m": 1.0,
+        "vertices_before": 21006,
+        "vertices_after": 20245
+      },
+      "school_zone_web": {
+        "tolerance_m": 2.0,
+        "vertices_before": 4327,
+        "vertices_after": 1847
+      },
+      "highway_exclusion_web": {
+        "tolerance_m": 2.0,
+        "vertices_before": 8463,
+        "vertices_after": 2934
+      },
+      "river_exclusion_web": {
+        "tolerance_m": 2.0,
+        "vertices_before": 276505,
+        "vertices_after": 70321
+      },
+      "urban_web": {
+        "tolerance_m": 2.0,
+        "vertices_before": 20245,
+        "vertices_after": 19879
+      }
+    }
+  },
+  "interpretation_notes": [
+    "Primary output uses the 'intersects' urban relation; the 'within' result is saved for comparison.",
+    "Screening (Steps A-E) is pass/fail. suit_score (0-1) only RANKS the candidates that passed; it is not used to exclude any.",
+    "The urban layer holds cadastral/erf-derived polygons; it is not a zoning map and does not prove residential use.",
+    "The buildings layer holds footprints, not parcels or vacant lots.",
+    "pop_estimate = footprint area / sqm_per_person; pop_estimate_levels also multiplies by building:levels. Both are crude proxies, not census population.",
+    "Distances are planar metres in the analysis CRS, measured from the footprint edge.",
+    "Reference layers listed in performance.simplify_analysis were simplified (see 'performance'); distances to them can differ from unsimplified data by up to the tolerance. Building footprints are not simplified.",
+    "Area uses area($geometry) (planar). The GUI's $area is ellipsoidal and may differ slightly near the thresholds."
+  ]
+}

@@ -1,0 +1,11 @@
+AI_Site_Selection/
+backup/
+dataset_original/
+gpkg/
+__pycache__/
+phase1_webmap.html
+all_buildings_evaluated.geojson
+analysis_data/criteria_matrix_utm.gpkg
+*.gpkg-wal
+*.gpkg-shm
+*-journal

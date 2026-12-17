@@ -1,0 +1,78 @@
+{
+  "generated_utc": "2026-12-16T10:22:35+00:00",
+  "qgis_version": "3.38.2-Grenoble",
+  "fingerprint": {
+    "study_area": {
+      "enabled": true,
+      "source": "extent",
+      "extent_layer": "buildings",
+      "urban_filter": "",
+      "file": "dataset/study_area.gpkg",
+      "aoi_buffer_m": 0,
+      "reference_buffer_m": 1600,
+      "candidate_layer": "buildings",
+      "candidate_relation": "intersects"
+    },
+    "analysis_crs": "EPSG:32637",
+    "raw_dataset_dir": "E:\\2027_GIS_Automation_Projects\\dataset"
+  },
+  "study_area": {
+    "note": "bounding box of buildings",
+    "area_km2": 15670.62
+  },
+  "analysis_crs": "EPSG:32637",
+  "analysis_crs_note": "EPSG:32637 (from config)",
+  "largest_rule_m": 1500.0,
+  "reference_buffer_m": 1600.0,
+  "candidate_layer": "buildings",
+  "candidate_relation": "intersects",
+  "layers": {
+    "buildings": {
+      "role": "candidate",
+      "features_raw": 71514,
+      "features": 71513,
+      "vertices_raw": 407110,
+      "vertices": 407099,
+      "crs": "EPSG:32637"
+    },
+    "rivers": {
+      "role": "reference",
+      "features_raw": 582,
+      "features": 568,
+      "vertices_raw": 70896,
+      "vertices": 69037,
+      "crs": "EPSG:32637"
+    },
+    "roads": {
+      "role": "reference",
+      "features_raw": 11293,
+      "features": 11217,
+      "vertices_raw": 250890,
+      "vertices": 245327,
+      "crs": "EPSG:32637"
+    },
+    "schools": {
+      "role": "reference",
+      "features_raw": 35,
+      "features": 34,
+      "vertices_raw": 269,
+      "vertices": 262,
+      "crs": "EPSG:32637"
+    },
+    "urban": {
+      "role": "reference",
+      "features_raw": 2836,
+      "features": 2816,
+      "vertices_raw": 21179,
+      "vertices": 21006,
+      "crs": "EPSG:32637"
+    }
+  },
+  "raw_dataset_dir": "E:\\2027_GIS_Automation_Projects\\dataset",
+  "prepared_dir": "E:\\2027_GIS_Automation_Projects\\prepared",
+  "notes": [
+    "Candidate footprints are selected whole (Extract by Location), never cut, so areas stay correct.",
+    "Reference layers are clipped to the study area plus a buffer >= the largest rule distance, so features just outside the study area still count (no edge effect).",
+    "Geometries are fixed before clipping (Clip needs valid input) and again after it."
+  ]
+}
