@@ -21,3 +21,5 @@ Code adapted from qgis-ai-site-selection by SALTCO Training (saltco.org), MIT Li
 - Rivers: OSM
 - Schools: OSM
 - Urban areas: OSM
+Data: © OpenStreetMap contributors, available under the ODbL.
+
