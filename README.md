@@ -14,7 +14,7 @@ Automated with PyQGIS (QGIS 3.38.2) and Folium.
 - [MCE map](https://immaculategis.github.io/automated-laikipia-site-selection/phase2b_mce.html)
 - [Boolean map](https://immaculategis.github.io/automated-laikipia-site-selection/phase2_site_selection.html)
 - Selected sites: `suitable_sites.geojson`
-- Large files: see Releases
+
 
 ## Limits
 Only trunk roads were treated as main highways. Sites are not field-verified.
