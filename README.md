@@ -9,6 +9,13 @@ Automated with PyQGIS (QGIS 3.38.2) and Folium.
 - Sites in both: 11
 - Mean stability: 0.958
 
+## Outputs
+- [Dashboard](https://immaculategis.github.io/automated-laikipia-site-selection/phase3_dashboard.html)
+- [MCE map](https://immaculategis.github.io/automated-laikipia-site-selection/phase2b_mce.html)
+- [Boolean map](https://immaculategis.github.io/automated-laikipia-site-selection/phase2_site_selection.html)
+- Selected sites: `suitable_sites.geojson`
+- Large files: see Releases
+
 ## Limits
 Only trunk roads were treated as main highways. Sites are not field-verified.
 
@@ -21,5 +28,5 @@ Code adapted from qgis-ai-site-selection by SALTCO Training (saltco.org), MIT Li
 - Rivers: OSM
 - Schools: OSM
 - Urban areas: OSM
-Data: © OpenStreetMap contributors, available under the ODbL.
+## Data: © OpenStreetMap contributors, available under the ODbL.
 
